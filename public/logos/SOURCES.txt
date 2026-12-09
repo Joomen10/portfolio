@@ -5,3 +5,5 @@ microsoft.png: https://www.google.com/s2/favicons?domain=microsoft.com&sz=128
 tesla.png: https://www.google.com/s2/favicons?domain=tesla.com&sz=128
 centene.png: https://www.centene.com/content/dam/centenedotcom/images/Centene%20Corp%20Reverse-small.png
 louis-vuitton.png: https://www.google.com/s2/favicons?domain=louisvuitton.com&sz=128
+
+louis-vuitton.svg: https://commons.wikimedia.org/wiki/File:Louis_Vuitton_SVG_Monogram_Logo.svg (transparent vector; displayed white via CSS)

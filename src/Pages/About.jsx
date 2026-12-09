@@ -1,5 +1,6 @@
+import { experiences } from "../data/experience";
 import React, { useEffect, memo, useMemo } from "react"
-import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
+import { FileText, Code, Award, Briefcase, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -113,22 +114,8 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
 ));
 
 const AboutPage = () => {
-  // Memoized calculations
-  const { totalProjects, totalCertificates, YearExperience } = useMemo(() => {
-    const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
-    const storedCertificates = JSON.parse(localStorage.getItem("certificates") || "[]");
-    
-    const startDate = new Date("2021-11-06");
-    const today = new Date();
-    const experience = today.getFullYear() - startDate.getFullYear() -
-      (today < new Date(today.getFullYear(), startDate.getMonth(), startDate.getDate()) ? 1 : 0);
-
-    return {
-      totalProjects: 8,
-      totalCertificates: 1,
-      YearExperience: experience
-    };
-  }, []);
+  const totalProjects = 8;
+  const totalCertificates = 1;
 
   // Optimized AOS initialization
   useEffect(() => {
@@ -173,14 +160,14 @@ const AboutPage = () => {
       animation: "fade-up",
     },
     {
-      icon: Globe,
+      icon: Briefcase,
       color: "from-[#6366f1] to-[#a855f7]",
-      value: YearExperience,
-      label: "Years of Experience",
-      description: "Continuous learning journey",
+      value: experiences.length,
+      label: "Work Experiences",
+      description: "Across technology, energy, healthcare & retail",
       animation: "fade-left",
     },
-  ], [totalProjects, totalCertificates, YearExperience]);
+  ], [totalProjects, totalCertificates]);
 
   return (
     <div
@@ -246,13 +233,15 @@ const AboutPage = () => {
           <ProfileImage />
         </div>
 
-        <a href="#Portofolio">
+        <div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 cursor-pointer">
             {statsData.map((stat) => (
-              <StatCard key={stat.label} {...stat} />
+              <a key={stat.label} href={stat.label === "Work Experiences" ? "#Experience" : "#Portofolio"}>
+                <StatCard {...stat} />
+              </a>
             ))}
           </div>
-        </a>
+        </div>
       </div>
 
       <style>{`

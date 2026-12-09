@@ -51,12 +51,12 @@ const Experience = () => (
                       className={`flex h-11 shrink-0 items-center justify-center sm:h-14 ${experience.id === "centene" ? "w-20 sm:w-24" : "w-11 sm:w-14"}`}
                     >
                       <img
-                        src={`/logos/${experience.id}.png`}
+                        src={`/logos/${experience.id}.${experience.id === "louis-vuitton" ? "svg" : "png"}`}
                         alt=""
                         width="40"
                         height="40"
                         loading="lazy"
-                        className={`object-contain ${experience.id === "louis-vuitton" ? "invert mix-blend-screen" : ""} ${experience.id === "centene" ? "h-8 w-16 sm:w-20" : "h-8 w-8 sm:h-10 sm:w-10"}`}
+                        className={`object-contain ${experience.id === "louis-vuitton" ? "invert" : ""} ${experience.id === "centene" ? "h-8 w-16 sm:w-20" : "h-8 w-8 sm:h-10 sm:w-10"}`}
                       />
                     </div>
                     <div className="min-w-0">
