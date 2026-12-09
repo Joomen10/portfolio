@@ -1,0 +1,7 @@
+Company website icons retrieved December 9, 2026 via Google's favicon service.
+Used to identify the employers in the Experience section. Trademarks belong to their respective owners.
+
+microsoft.png: https://www.google.com/s2/favicons?domain=microsoft.com&sz=128
+tesla.png: https://www.google.com/s2/favicons?domain=tesla.com&sz=128
+centene.png: https://www.centene.com/content/dam/centenedotcom/images/Centene%20Corp%20Reverse-small.png
+louis-vuitton.png: https://www.google.com/s2/favicons?domain=louisvuitton.com&sz=128

@@ -1,50 +1,33 @@
-import React, { useEffect, useRef } from "react"
+import { useEffect, useRef } from "react"
 
 const AnimatedBackground = () => {
 	const blobRefs = useRef([])
-	const initialPositions = [
-		{ x: -4, y: 0 },
-		{ x: -4, y: 0 },
-		{ x: 20, y: -8 },
-		{ x: 20, y: -8 },
-	]
-
 	useEffect(() => {
-		let currentScroll = 0
-		let requestId
-
-		const handleScroll = () => {
-			const newScroll = window.pageYOffset
-			const scrollDelta = newScroll - currentScroll
-			currentScroll = newScroll
-
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		let requestId = null;
+		const positions = [{ x: -4, y: 0 }, { x: -4, y: 0 }, { x: 20, y: -8 }, { x: 20, y: -8 }];
+		const update = () => {
+			const scroll = window.scrollY;
 			blobRefs.current.forEach((blob, index) => {
-				const initialPos = initialPositions[index]
-
-				// Calculating movement in both X and Y direction
-				const xOffset = Math.sin(newScroll / 100 + index * 0.5) * 340 // Horizontal movement
-				const yOffset = Math.cos(newScroll / 100 + index * 0.5) * 40 // Vertical movement
-
-				const x = initialPos.x + xOffset
-				const y = initialPos.y + yOffset
-
-				// Apply transformation with smooth transition
-				blob.style.transform = `translate(${x}px, ${y}px)`
-				blob.style.transition = "transform 1.4s ease-out"
-			})
-
-			requestId = requestAnimationFrame(handleScroll)
-		}
-
-		window.addEventListener("scroll", handleScroll)
+				if (!blob) return;
+				const x = positions[index].x + Math.sin(scroll / 100 + index * 0.5) * 340;
+				const y = positions[index].y + Math.cos(scroll / 100 + index * 0.5) * 40;
+				blob.style.transform = `translate(${x}px, ${y}px)`;
+			});
+			requestId = null;
+		};
+		const handleScroll = () => {
+			if (requestId === null) requestId = requestAnimationFrame(update);
+		};
+		window.addEventListener("scroll", handleScroll, { passive: true });
 		return () => {
-			window.removeEventListener("scroll", handleScroll)
-			cancelAnimationFrame(requestId)
-		}
-	}, [])
+			window.removeEventListener("scroll", handleScroll);
+			if (requestId !== null) cancelAnimationFrame(requestId);
+		};
+	}, []);
 
 	return (
-		<div className="fixed inset-0 ">
+		<div aria-hidden="true" className="fixed inset-0 pointer-events-none">
 			<div className="absolute inset-0">
 				<div
 					ref={(ref) => (blobRefs.current[0] = ref)}

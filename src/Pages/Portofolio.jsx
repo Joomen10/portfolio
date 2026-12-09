@@ -7,10 +7,8 @@ import { useTheme } from "@mui/material/styles";
 import AppBar from "@mui/material/AppBar";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
-import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import CardProject from "../components/CardProject";
-import TechStackIcon from "../components/TechStackIcon";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Certificate from "../components/Certificate";
@@ -80,7 +78,7 @@ function TabPanel({ children, value, index, ...other }) {
     >
       {value === index && (
         <Box sx={{ p: { xs: 1, sm: 3 } }}>
-          <Typography>{children}</Typography>
+          <Box>{children}</Box>
         </Box>
       )}
     </div>
@@ -100,17 +98,11 @@ function a11yProps(index) {
   };
 }
 
-const techStacks = [
-  { icon: "python3.svg", language: "Python" },
-  { icon: "PyTorch.svg", language: "PyTorch" },
-  { icon: "mysql.svg", language: "MySQL" },
-  { icon: "java.svg", language: "Java" },
-  { icon: "html.svg", language: "HTML" },
-  { icon: "css.svg", language: "CSS" },
-  { icon: "javascript.svg", language: "JavaScript" },
-  { icon: "reactjs.svg", language: "React JS" },
-  { icon: "nodejs.svg", language: "Node JS" },
-  { icon: "firebase.svg", language: "Firebase" }
+const stackGroups = [
+  { title: "Languages", tools: ["Python", "SQL", "Java", "C"] },
+  { title: "Python & Data Science", tools: ["pandas", "NumPy", "scikit-learn", "PyTorch", "XGBoost", "Prophet", "statsmodels"] },
+  { title: "Data Engineering", tools: ["Databricks", "PySpark", "ETL Pipelines", "Data Validation", "Data Modeling"] },
+  { title: "Analytics & Visualization", tools: ["Tableau", "Power BI", "DAX", "Excel", "Matplotlib"] },
 ];
 
 export default function FullWidthTabs() {
@@ -347,18 +339,17 @@ export default function FullWidthTabs() {
           </TabPanel>
 
           <TabPanel value={value} index={2} dir={theme.direction}>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
-                {techStacks.map((stack, index) => (
-                  <div
-                    key={index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
-                  >
-                    <TechStackIcon TechStackIcon={stack.icon} Language={stack.language} />
-                  </div>
-                ))}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pb-8">
+              {stackGroups.map((group) => (
+                <section key={group.title} className="rounded-2xl bg-slate-800/40 p-6 sm:p-8">
+                  <h3 className="text-lg font-semibold text-indigo-200 mb-5">{group.title}</h3>
+                  <ul className="flex flex-wrap gap-3">
+                    {group.tools.map((tool) => (
+                      <li key={tool} className="rounded-full bg-white/5 px-4 py-2 text-sm text-slate-200">{tool}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
             </div>
           </TabPanel>
         </SwipeableViews>

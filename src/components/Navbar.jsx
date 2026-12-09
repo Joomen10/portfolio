@@ -1,17 +1,19 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+
+const navItems = [
+        { href: "#Home", label: "Home" },
+        { href: "#About", label: "About" },
+        { href: "#Experience", label: "Experience" },
+        { href: "#Portofolio", label: "Portfolio" },
+        { href: "#Contact", label: "Contact" },
+    ];
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState("Home");
     
-    const navItems = [
-        { href: "#Home", label: "Home" },
-        { href: "#About", label: "About" },
-        { href: "#Portofolio", label: "Portofolio" },
-        { href: "#Contact", label: "Contact" },
-    ];
 
     useEffect(() => {
         const handleScroll = () => {
@@ -21,18 +23,14 @@ const Navbar = () => {
                 if (section) {
                     return {
                         id: item.href.replace("#", ""),
-                        offset: section.offsetTop - 550,
-                        height: section.offsetHeight
+                        offset: section.getBoundingClientRect().top + window.scrollY - 120
                     };
                 }
                 return null;
             }).filter(Boolean);
 
             const currentPosition = window.scrollY;
-            const active = sections.find(section => 
-                currentPosition >= section.offset && 
-                currentPosition < section.offset + section.height
-            );
+            const active = sections.filter(section => currentPosition >= section.offset).at(-1);
 
             if (active) {
                 setActiveSection(active.id);
@@ -45,21 +43,28 @@ const Navbar = () => {
     }, []);
 
     useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
+        if (!isOpen) return;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const closeOnEscape = (event) => { if (event.key === 'Escape') setIsOpen(false); };
+        const closeOnResize = () => { if (window.innerWidth >= 768) setIsOpen(false); };
+        window.addEventListener('keydown', closeOnEscape);
+        window.addEventListener('resize', closeOnResize);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', closeOnEscape);
+            window.removeEventListener('resize', closeOnResize);
+        };
     }, [isOpen]);
 
     const scrollToSection = (e, href) => {
         e.preventDefault();
         const section = document.querySelector(href);
         if (section) {
-            const top = section.offsetTop - 100;
+            const top = section.getBoundingClientRect().top + window.scrollY - 100;
             window.scrollTo({
                 top: top,
-                behavior: "smooth"
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
             });
         }
         setIsOpen(false);
@@ -90,7 +95,7 @@ const Navbar = () => {
     
                 {/* Desktop Navigation */}
                 <div className="hidden md:block">
-                    <div className="ml-8 flex items-center space-x-8">
+                    <div className="ml-6 flex items-center space-x-5 lg:space-x-8">
                         {navItems.map((item) => (
                             <a
                                 key={item.label}
@@ -123,6 +128,9 @@ const Navbar = () => {
                 <div className="md:hidden">
                     <button
                         onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? "Close navigation" : "Open navigation"}
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-navigation"
                         className={`relative p-2 text-[#e2d3fd] hover:text-white transition-transform duration-300 ease-in-out transform ${
                             isOpen ? "rotate-90 scale-125" : "rotate-0 scale-100"
                         }`}
@@ -139,7 +147,9 @@ const Navbar = () => {
     
         {/* Mobile Menu Overlay */}
         <div
-            className={`md:hidden h-2/5 fixed inset-0 bg-[#030014] transition-all duration-300 ease-in-out ${
+            id="mobile-navigation"
+            hidden={!isOpen}
+            className={`md:hidden fixed inset-x-0 bottom-0 overflow-y-auto bg-[#030014] transition-all duration-300 ease-in-out ${
                 isOpen
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-[-100%] pointer-events-none"

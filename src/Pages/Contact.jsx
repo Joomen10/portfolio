@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
-import { Link } from "react-router-dom";
+import { sendContactMessage } from "../lib/contact";
 import SocialLinks from "../components/SocialLinks";
 import Komentar from "../components/Commentar";
 import Swal from "sweetalert2";
@@ -31,6 +31,7 @@ const ContactPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
 
     Swal.fire({
@@ -43,17 +44,12 @@ const ContactPage = () => {
     });
 
     try {
-      // Get form data
-      const form = e.target;
-      const formData = new FormData(form);
-
-      // Submit form
-      await form.submit();
+      await sendContactMessage(formData);
 
       // Show success message
       Swal.fire({
         title: 'Success!',
-        text: 'Your message has been sent successfully!',
+        text: 'Your message was accepted. Thank you for getting in touch!',
         icon: 'success',
         confirmButtonColor: '#6366f1',
         timer: 2000,
@@ -66,7 +62,7 @@ const ContactPage = () => {
         email: "",
         message: "",
       });
-    } catch (error) {
+    } catch {
       Swal.fire({
         title: 'Error!',
         text: 'Something went wrong. Please try again later.',
@@ -79,7 +75,7 @@ const ContactPage = () => {
   };
 
   return (
-    <>
+    <section id="Contact" className="relative">
       <div className="text-center lg:mt-[5%] mt-10 mb-2 sm:px-0 px-[5%]">
         <h2
           data-aos="fade-down"
@@ -104,15 +100,14 @@ const ContactPage = () => {
           data-aos-duration="1100"
           className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2"
         >
-          Got a question? Send me a message, and I'll get back to you soon.
+          Got a question? Send me a message, and I’ll get back to you soon.
         </p>
       </div>
 
       <div
         className="h-auto py-10 flex items-center justify-center px-[5%] md:px-0"
-        id="Contact"
       >
-        <div className="container px-[1%] grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-[45%_55%] 2xl:grid-cols-[35%_65%] gap-12">
+        <div className="container px-[1%] grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] 2xl:grid-cols-[minmax(0,35fr)_minmax(0,65fr)] gap-12">
           <div
             data-aos="fade-right"
             data-aos-duration="1200"
@@ -124,7 +119,7 @@ const ContactPage = () => {
                   Get in Touch
                 </h2>
                 <p className="text-gray-400">
-                  Have something to discuss? Send me a message and let's talk.
+                  Have something to discuss? Send me a message and let’s talk.
                 </p>
               </div>
               <Share2 className="w-10 h-10 text-[#6366f1] opacity-50" />
@@ -149,6 +144,7 @@ const ContactPage = () => {
                 <input
                   type="text"
                   name="name"
+                  aria-label="Your Name"
                   placeholder="Your Name"
                   value={formData.name}
                   onChange={handleChange}
@@ -166,6 +162,7 @@ const ContactPage = () => {
                 <input
                   type="email"
                   name="email"
+                  aria-label="Your Email"
                   placeholder="Your Email"
                   value={formData.email}
                   onChange={handleChange}
@@ -182,6 +179,7 @@ const ContactPage = () => {
                 <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
                 <textarea
                   name="message"
+                  aria-label="Your Message"
                   placeholder="Your Message"
                   value={formData.message}
                   onChange={handleChange}
@@ -212,7 +210,7 @@ const ContactPage = () => {
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 };
 
