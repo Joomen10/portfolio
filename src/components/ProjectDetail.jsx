@@ -1,3 +1,4 @@
+import { featuredProjects } from "../data/projects";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
@@ -111,6 +112,12 @@ const ProjectDetails = () => {
     setStatus("loading");
 
     async function loadProject() {
+      const featured = featuredProjects.find(project => project.id === id);
+      if (featured) {
+        setProject(featured);
+        setStatus("ready");
+        return;
+      }
       try {
         const snapshot = await getDoc(doc(db, "projects", id));
         if (cancelled) return;

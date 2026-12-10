@@ -1,3 +1,4 @@
+import { featuredProjects } from "../data/projects";
 import { experiences } from "../data/experience";
 import React, { useEffect, memo, useMemo } from "react"
 import { FileText, Code, Award, Briefcase, ArrowUpRight, Sparkles, UserCheck } from "lucide-react"
@@ -114,7 +115,7 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
 ));
 
 const AboutPage = () => {
-  const totalProjects = 8;
+  const totalProjects = 8 + featuredProjects.length;
   const totalCertificates = 1;
 
   // Optimized AOS initialization

@@ -59,6 +59,13 @@ export const experiences = [
   },
   {
     id: "radisen",
+    publication: {
+      title: "AI-based measurement of cardiothoracic ratio in chest X-rays and prediction of echocardiographic congestive heart failure",
+      journal: "International Journal of Cardiology: Heart & Vasculature · 2025",
+      url: "https://doi.org/10.1016/j.ijcha.2025.101678",
+      fullText: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008644/",
+      contribution: "Co-author · Formal analysis and data curation",
+    },
     company: "RadiSen",
     initials: "R",
     role: "AI Research & Data Science Intern",

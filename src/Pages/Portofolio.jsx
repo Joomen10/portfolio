@@ -1,3 +1,4 @@
+import { featuredProjects } from "../data/projects";
 import React, { useEffect, useState, useCallback } from "react";
 import { db, collection } from "../firebase";
 import { getDocs } from "firebase/firestore";
@@ -108,7 +109,7 @@ const stackGroups = [
 export default function FullWidthTabs() {
   const theme = useTheme();
   const [value, setValue] = useState(0);
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState(featuredProjects);
   const [certificates, setCertificates] = useState([]);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
@@ -140,7 +141,7 @@ export default function FullWidthTabs() {
 
       const certificateData = certificateSnapshot.docs.map((doc) => doc.data());
 
-      setProjects(projectData);
+      setProjects([...featuredProjects, ...projectData.filter(project => !featuredProjects.some(featured => featured.id === project.id))]);
       setCertificates(certificateData);
 
       // Store in localStorage

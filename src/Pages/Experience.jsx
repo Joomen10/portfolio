@@ -1,4 +1,4 @@
-import { Briefcase, CalendarDays } from "lucide-react";
+import { Briefcase, CalendarDays, BookOpen, ExternalLink } from "lucide-react";
 import { experiences } from "../data/experience";
 
 const Experience = () => (
@@ -97,6 +97,17 @@ const Experience = () => (
                   </ul>
                 </div>
   
+                {experience.publication && (
+                  <aside aria-label="Research publication" className="mt-6 rounded-xl bg-indigo-500/10 p-5">
+                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-300"><BookOpen aria-hidden="true" className="h-4 w-4" /> Published research</p>
+                    <h4 className="mt-3 text-sm font-medium leading-relaxed text-white">{experience.publication.title}</h4>
+                    <p className="mt-2 text-xs leading-6 text-slate-400">{experience.publication.journal}<br />{experience.publication.contribution}</p>
+                    <div className="mt-3 flex flex-wrap gap-5 text-sm text-indigo-300">
+                      <a href={experience.publication.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">View publication <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
+                      <a href={experience.publication.fullText} target="_blank" rel="noopener noreferrer" className="hover:text-white">Read full paper</a>
+                    </div>
+                  </aside>
+                )}
                 <ul aria-label={`${experience.company} technologies`} className="mt-5 flex flex-wrap gap-2">
                   {experience.technologies.map((technology) => (
                     <li key={technology} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs leading-5 text-indigo-200">
