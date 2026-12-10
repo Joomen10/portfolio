@@ -57,4 +57,18 @@ export const experiences = [
     ],
     technologies: ["Power BI", "SQL", "DAX", "Python", "Data Modeling"],
   },
+  {
+    id: "radisen",
+    company: "RadiSen",
+    initials: "R",
+    role: "AI Research & Data Science Intern",
+    team: "Medical Imaging AI",
+    period: "2024",
+    focus: "Applying computer vision to chest X-ray research",
+    highlights: [
+      "Implemented Attention U-Net and XLSor segmentation models to measure cardiothoracic ratio from chest X-rays, using Python and PyTorch to analyze imaging data alongside patient metadata.",
+      "Conducted statistical hypothesis testing, ROC analysis, and decision-threshold evaluation, contributing data curation and formal analysis to a co-authored cardiovascular imaging study.",
+    ],
+    technologies: ["Python", "PyTorch", "pandas", "NumPy", "Computer Vision", "Statistical Analysis"],
+  },
 ];

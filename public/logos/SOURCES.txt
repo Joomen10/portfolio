@@ -7,3 +7,5 @@ centene.png: https://www.centene.com/content/dam/centenedotcom/images/Centene%20
 louis-vuitton.png: https://www.google.com/s2/favicons?domain=louisvuitton.com&sz=128
 
 louis-vuitton.svg: https://commons.wikimedia.org/wiki/File:Louis_Vuitton_SVG_Monogram_Logo.svg (transparent vector; displayed white via CSS)
+
+radisen.svg: https://www.radisentech.com/wp-content/uploads/2024/06/logo.svg
