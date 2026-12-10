@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 
-const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
+const CardProject = ({ Img, Logo, Title, Description, Link: ProjectLink, id }) => {
   // Handle kasus ketika ProjectLink kosong
   const handleLiveDemo = (e) => {
     if (!ProjectLink) {
@@ -37,6 +37,7 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
           </div>
           
           <div className="mt-4 space-y-3">
+            {Logo && <img src={Logo} alt="NXN Labs" width="128" height="28" className="h-7 w-auto object-contain" loading="lazy" />}
             <h3 className="text-xl font-semibold bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 bg-clip-text text-transparent">
               {Title}
             </h3>

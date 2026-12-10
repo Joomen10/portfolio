@@ -3,6 +3,7 @@
 export const featuredProjects = [
   {
     id: "nxn-clothing-matchmaking",
+    Logo: "/logos/nxn.png",
     Title: "NxN Labs — Clothing Matchmaking",
     Img: "/projects/nxn-matchmaking.svg",
     Description: "A team research prototype that recommends complementary clothing to complete an outfit. Built around Fashion-SigLIP embeddings and outfit-context modeling, with a web interface for exploring a fashion catalog and assembling looks.",
@@ -17,6 +18,7 @@ export const featuredProjects = [
   },
   {
     id: "nxn-vto-model-database",
+    Logo: "/logos/nxn.png",
     Title: "NxN Labs — Virtual Try-On Model Database",
     Img: "/projects/nxn-vto.svg",
     Description: "A computer vision collaboration to organize fashion model imagery into a searchable dataset for virtual try-on research. My work included preparing the Zara image collection and running GPU-based face filtering as part of a shared detection, embedding, and clustering pipeline.",

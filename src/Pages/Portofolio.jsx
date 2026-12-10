@@ -296,6 +296,7 @@ export default function FullWidthTabs() {
                   >
                     <CardProject
                       Img={project.Img}
+                      Logo={project.Logo}
                       Title={project.Title}
                       Description={project.Description}
                       Link={project.Link}
